@@ -1,5 +1,3 @@
-# Instalação Arch Linux LUKS + LVM GPT/UEFI
-
 Criando um USB inicializável usando o comando (dd):
 
 ```
@@ -11,6 +9,7 @@ Limpando HD/SSD
 ```
 shred -vfz -n 5 /dev/sda
 ```
+
 ```
 dd if=/dev/zero of=/dev/sda bs=512 count=1
 ```
@@ -59,23 +58,42 @@ cryptsetup -y -v luksFormat -c aes-xts-plain64 -s 512 /dev/sda2
 YES em maiúsculo 
 DIGITE A SENHA 
 
+```
 cryptsetup luksOpen /dev/sda2 linux
+```
+
+```
 ls /dev/mapper
+```
 
+```
 pvcreate /dev/mapper/linux
+```
 
+```
 vgcreate linux /dev/mapper/linux
+```
 
+```
 lvcreate -L 3G linux -n swap
+```
+
+```
 lvcreate -L 30G linux -n root
+```
+
+```
 lvcreate -l 100%FREE linux -n home
+```
 
 lvs
 
--> Formatando as partições ROOT e HOME.
+Formatando as partições ROOT e HOME.
 
+```
 /dev/mapper/linux-root
 /dev/mapper/linux-home
+```
 
 ```
 mkfs.ext4 -L ROOT /dev/mapper/linux-root
