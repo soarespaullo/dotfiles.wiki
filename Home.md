@@ -42,7 +42,8 @@ locale-gen
 export LANG=pt_BR.UTF-8
 
 
--> Particionamento de HD/SSD com CFDISK
+Particionamento de HD/SSD com CFDISK
+
 cfdisk /dev/sda -> GPT
 512M boot Sistema  EFI
 79GB tipo Linux LVM
@@ -76,34 +77,63 @@ lvs
 /dev/mapper/linux-root
 /dev/mapper/linux-home
 
-
+```
 mkfs.ext4 -L ROOT /dev/mapper/linux-root
+```
+```
 mkfs.ext4 -L HOME /dev/mapper/linux-home
+```
 
--> BOOT UEFI
+BOOT UEFI
+```
 mkfs.vfat -F32 -n BOOT /dev/sda1
+```
 
--> SWAP
+SWAP
+
+```
 mkswap -L SWAP /dev/mapper/linux-swap
+```
+```
 swapon /dev/mapper/linux-swap
+```
 
 
--> Montagem das partições
+Montagem das partições
 
+```
 mount /dev/mapper/linux-root /mnt
+```
+
+```
 mkdir /mnt/home
+```
+
+```
 mount /dev/mapper/linux-home /mnt/home
+```
 
+```
 mkdir -p /mnt/media/Backup
+```
+
+```
 mount /dev/sdd2 /mnt/media/Backup
+```
 
+```
 mkdir /mnt/boot
+```
+
+```
 mount /dev/sda1 /mnt/boot
+```
 
+```
 lsblk /dev/sda
+```
 
-
--> Escolha o espelho de download mais próximo!
+Escolha o espelho de *Download* mais próximo!
 
 Instale o pacote pacman-contrib,
 
@@ -182,8 +212,11 @@ mkinitcpio -p linux-lts
 -> Instalando o Grub no sistema
 pacman -S grub-efi-x86_64 efibootmgr os-prober intel-ucode
  
--> Configurando o Grub
+Configurando o Grub
+
+```
 vim /etc/default/grub
+```
 
 Agora deixe a variável GRUB_CMDLINE_LINUX=”“ da seguinte forma;
 GRUB_CMDLINE_LINUX="cryptdevice=/dev/sda2:linux root=/dev/mapper/linux-root"
@@ -191,16 +224,32 @@ GRUB_CMDLINE_LINUX="cryptdevice=/dev/sda2:linux root=/dev/mapper/linux-root"
 GRUB_ENABLE_CRYPTODISK=y
 
 
--> Instalando o GRUB no HD/SSD
+Instalando o GRUB no HD/SSD
+
+```
 grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=GRUB --recheck
+```
 
+Gerando as configurações
 
--> Gerando as configurações
+```
 grub-mkconfig -o /boot/grub/grub.cfg
+```
 
-## Reiniciando o sistema
+Reiniciando o sistema
+
+```
 exit
-umount -R /mnt
-swapoff /dev/mapper/linux-swap
-reboot
+```
 
+```
+umount -R /mnt
+```
+
+```
+swapoff /dev/mapper/linux-swap
+```
+
+```
+reboot
+```
