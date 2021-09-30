@@ -1,92 +1,120 @@
 Criando um USB inicializável usando o comando (dd):
 
 ```
-$ dd bs=4M if='/lugar_onde_esta_seu_iso'of='/lugar_para_o_qual_copiar' status=progress && sync
+# dd bs=4M if='/lugar_onde_esta_seu_iso'of='/lugar_para_o_qual_copiar' status=progress && sync
 ```
 
 Limpando HD/SSD
 
 ```
-shred -vfz -n 5 /dev/sda
+# shred -vfz -n 5 /dev/sda
 ```
 
 ```
-dd if=/dev/zero of=/dev/sda bs=512 count=1
+# dd if=/dev/zero of=/dev/sda bs=512 count=1
 ```
 
 Se quiser cortar todo o seu SSD de uma vez, por exemplo, para uma nova instalação.
 
 ```
-blkdiscard /dev/sdX
+# blkdiscard /dev/sdX
 ```
 
 Verifique o modo de inicialização: (UEFI)
 
 ```
-ls /sys/firmware/efi/efivars
+# ls /sys/firmware/efi/efivars
 ```
 
 Atualizar o relógio do sistema
 
 ```
-timedatectl set-ntp true
+# timedatectl set-ntp true
 ```
 
-localectl list-keymaps | grep br
-loadkeys br-abnt2
-vim /etc/locale.gen
+```
+# localectl list-keymaps | grep br
+```
+
+```
+# loadkeys br-abnt2
+```
+
+```
+# vim /etc/locale.gen
+```
+
+```
 / pt_BR
+```
 
-locale-gen
-export LANG=pt_BR.UTF-8
+```
+# locale-gen
+```
 
+```
+# export LANG=pt_BR.UTF-8
+```
 
 Particionamento de HD/SSD com CFDISK
 
+```
 cfdisk /dev/sda -> GPT
 512M boot Sistema  EFI
 79GB tipo Linux LVM
 salvar e sair
+```
 
-fdisk -l 
+```
+# fdisk -l 
+```
+```
 /dev/sda2 que vamos usar.
-
-modprobe dm-crypt
-cryptsetup benchmark
-
-cryptsetup -y -v luksFormat -c aes-xts-plain64 -s 512 /dev/sda2
-YES em maiúsculo 
-DIGITE A SENHA 
-
-```
-cryptsetup luksOpen /dev/sda2 linux
 ```
 
+Carregar o Módulo do kernel
+
 ```
-ls /dev/mapper
+# modprobe dm-crypt
+```
+
+Para testes de Banchmark
+
+```
+# cryptsetup benchmark
 ```
 
 ```
-pvcreate /dev/mapper/linux
+# cryptsetup -y -v luksFormat -c aes-xts-plain64 -s 512 /dev/sda2
+``` 
+
+```
+# cryptsetup luksOpen /dev/sda2 linux
 ```
 
 ```
-vgcreate linux /dev/mapper/linux
+# ls /dev/mapper
 ```
 
 ```
-lvcreate -L 3G linux -n swap
+# pvcreate /dev/mapper/linux
 ```
 
 ```
-lvcreate -L 30G linux -n root
+# vgcreate linux /dev/mapper/linux
 ```
 
 ```
-lvcreate -l 100%FREE linux -n home
+# lvcreate -L 3G linux -n swap
 ```
 
-lvs
+```
+# lvcreate -L 30G linux -n root
+```
+
+```
+# lvcreate -l 100%FREE linux -n home
+```
 
 Formatando as partições ROOT e HOME.
 
@@ -96,65 +124,67 @@ Formatando as partições ROOT e HOME.
 ```
 
 ```
-mkfs.ext4 -L ROOT /dev/mapper/linux-root
+# mkfs.ext4 -L ROOT /dev/mapper/linux-root
 ```
 ```
-mkfs.ext4 -L HOME /dev/mapper/linux-home
+# mkfs.ext4 -L HOME /dev/mapper/linux-home
 ```
 
 BOOT UEFI
 ```
-mkfs.vfat -F32 -n BOOT /dev/sda1
+# mkfs.vfat -F32 -n BOOT /dev/sda1
 ```
 
 SWAP
 
 ```
-mkswap -L SWAP /dev/mapper/linux-swap
+# mkswap -L SWAP /dev/mapper/linux-swap
 ```
 ```
-swapon /dev/mapper/linux-swap
+# swapon /dev/mapper/linux-swap
 ```
 
 
 Montagem das partições
 
 ```
-mount /dev/mapper/linux-root /mnt
+# mount /dev/mapper/linux-root /mnt
 ```
 
 ```
-mkdir /mnt/home
+# mkdir /mnt/home
 ```
 
 ```
-mount /dev/mapper/linux-home /mnt/home
+# mount /dev/mapper/linux-home /mnt/home
+```
+
+Criando Partição de Backup
+
+```
+# mkdir -p /mnt/media/Backup
 ```
 
 ```
-mkdir -p /mnt/media/Backup
+# mount /dev/sddX /mnt/media/Backup
 ```
 
 ```
-mount /dev/sdd2 /mnt/media/Backup
+# mkdir /mnt/boot
 ```
 
 ```
-mkdir /mnt/boot
+# mount /dev/sda1 /mnt/boot
 ```
 
 ```
-mount /dev/sda1 /mnt/boot
-```
-
-```
-lsblk /dev/sda
+# lsblk /dev/sda
 ```
 
 Escolha o espelho de Download mais próximo!
 
 ```
-# pacman -S pacman-contrib,
+# pacman -S pacman-contrib
 ```
 
 ```
@@ -175,7 +205,11 @@ Instalando e configurando o Arch Linux
 # pacstrap -i /mnt base base-devel linux-lts linux-firmware vim dhcpcd lvm2 bash-completion ntfs-3g networkmanager sudo git wget terminus-font ttf-dejavu ttf-liberation noto-fonts
 ```
 
-du -sh /mnt
+Para ver o uso do dispositivo
+
+```
+# du -sh /mnt
+```
 
 Criando /etc/fstab
 
@@ -187,9 +221,11 @@ Criando /etc/fstab
 # cat /mnt/etc/fstab
 ```
 
--> Para usar /tmp como ramdisk, edite /mnt/etc/fstab e adicione:
-echo 'tmpfs /tmp tmpfs defaults,noatime,mode=1777 0 0' >> /mnt/etc/fstab
+Para usar /tmp como ramdisk, edite /mnt/etc/fstab e adicione:
 
+```
+# echo 'tmpfs /tmp tmpfs defaults,noatime,mode=1777 0 0' >> /mnt/etc/fstab
+```
 
 Entrando no sistema instalado
 
@@ -215,8 +251,15 @@ Informando o idioma padrão para o sistema
 # vim /etc/locale.gen
 ```
 
+Descomentar
+
+```
 / pt_BR
-locale-gen
+```
+
+```
+# locale-gen
+```
 
 ```
 # echo LANG=pt_BR.UTF-8 > /etc/locale.conf
