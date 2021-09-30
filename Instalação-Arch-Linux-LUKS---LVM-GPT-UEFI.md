@@ -151,89 +151,150 @@ mount /dev/sda1 /mnt/boot
 lsblk /dev/sda
 ```
 
-Escolha o espelho de *Download* mais próximo!
+Escolha o espelho de Download mais próximo!
 
-Instale o pacote pacman-contrib,
+```
+# pacman -S pacman-contrib,
+```
 
-$ cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.bkp
+```
+# cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.bkp
+```
 
-$ sed -i 's/^#Server/Server/' /etc/pacman.d/mirrorlist.bkp
+```
+# sed -i 's/^#Server/Server/' /etc/pacman.d/mirrorlist.bkp
+```
 
-$ rankmirrors -n 6 /etc/pacman.d/mirrorlist.bkp > /etc/pacman.d/mirrorlist
+```
+# rankmirrors -n 6 /etc/pacman.d/mirrorlist.bkp > /etc/pacman.d/mirrorlist
+```
 
+Instalando e configurando o Arch Linux
 
--> Instalando e configurando o Arch Linux
-pacstrap -i /mnt base base-devel linux-lts linux-firmware vim dhcpcd lvm2 bash-completion ntfs-3g networkmanager sudo git wget terminus-font ttf-dejavu ttf-liberation noto-fonts
+```
+# pacstrap -i /mnt base base-devel linux-lts linux-firmware vim dhcpcd lvm2 bash-completion ntfs-3g networkmanager sudo git wget terminus-font ttf-dejavu ttf-liberation noto-fonts
+```
 
 du -sh /mnt
 
--> Criando /etc/fstab
-genfstab -U /mnt >> /mnt/etc/fstab
-cat /mnt/etc/fstab
+Criando /etc/fstab
+
+```
+# genfstab -U /mnt >> /mnt/etc/fstab
+```
+
+```
+# cat /mnt/etc/fstab
+```
 
 -> Para usar /tmp como ramdisk, edite /mnt/etc/fstab e adicione:
 echo 'tmpfs /tmp tmpfs defaults,noatime,mode=1777 0 0' >> /mnt/etc/fstab
 
--> Entrando no sistema instalado
+
+Entrando no sistema instalado
+
+```
 arch-chroot /mnt
+```
 
--> Habilitando rede cabeada durante o boot
-systemctl enable NetwokManager.service
+Habilitando rede cabeada durante o boot
 
--> Configurando layout do teclado
+```
+# systemctl enable NetwokManager.service
+```
+
+Configurando layout do teclado
+
+```
 echo KEYMAP=br-abnt2 > /etc/vconsole.conf
+```
 
+Informando o idioma padrão para o sistema
 
--> Informando o idioma padrão para o sistema
-vim /etc/locale.gen
+```
+# vim /etc/locale.gen
+```
+
 / pt_BR
 locale-gen
 
-echo LANG=pt_BR.UTF-8 > /etc/locale.conf
-export LANG=pt_BR.UTF-8
+```
+# echo LANG=pt_BR.UTF-8 > /etc/locale.conf
+```
 
+```
+# export LANG=pt_BR.UTF-8
+```
 
--> Configurando localidade
-timedatectl list-timezones | grep America | less
-ln -sf /usr/share/zoneinfo/America/Recife /etc/localtime
-hwclock --systohc --utc
+Configurando localidade
 
--> Configurando hostname
-echo arch > /etc/hostname
+```
+# timedatectl list-timezones | grep America | less
+```
 
--> Em seguida, edite /etc/hosts para se parecer com isto:
+```
+# ln -sf /usr/share/zoneinfo/America/Recife /etc/localtime
+```
+
+```
+# hwclock --systohc --utc
+```
+
+Configurando Hostname
+
+```
+# echo arch > /etc/hostname
+```
+
+Em seguida, edite /etc/hosts para se parecer com isto:
+
+```
 127.0.0.1	localhost
 ::1		localhost
 127.0.0.1	arch.localdomain arch
+```
 
+Criando um usuário padrão
 
--> Criando um usuário padrão
-useradd -m -g users -G log,sys,wheel,rfkill,dbus,video,audio,storage,lp,power -s /bin/bash k4k4rot0
-passwd k4k4rot0
+```
+# useradd -m -g users -G log,sys,wheel,rfkill,dbus,video,audio,storage,lp,power -s /bin/bash k4k4rot0
+```
 
--> Criando uma senha para usuário padrão
-passwd k4k4rot0
+Criando uma senha para usuário padrão
 
--> Criando uma senha para usuário root
-passwd
+```
+# passwd k4k4rot0
+```
 
--> Configurando o /etc/mkinitcpio.conf
+Criando uma senha para usuário root
 
-vim /etc/mkinitcpio.conf
+```
+# passwd
+```
+
+Configurando o /etc/mkinitcpio.conf
+
+```
+# vim /etc/mkinitcpio.conf
+```
 ADICIONE: keymap encrypt lvm2
 
 HOOKS=“base udev autodetect keymap encrypt lvm2 modconf block filesystems keyboard fsck“
 
-mkinitcpio -p linux-lts
+```
+# mkinitcpio -p linux-lts
+```
 
-
--> Instalando o Grub no sistema
-pacman -S grub-efi-x86_64 efibootmgr os-prober intel-ucode
- 
-Configurando o Grub
+Instalando o GRUB no sistema
 
 ```
-vim /etc/default/grub
+# pacman -S grub-efi-x86_64 efibootmgr os-prober intel-ucode
+```
+
+Configurando o GRUB
+
+```
+# vim /etc/default/grub
 ```
 
 Agora deixe a variável GRUB_CMDLINE_LINUX=”“ da seguinte forma;
@@ -245,29 +306,29 @@ GRUB_ENABLE_CRYPTODISK=y
 Instalando o GRUB no HD/SSD
 
 ```
-grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=GRUB --recheck
+# grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=GRUB --recheck
 ```
 
 Gerando as configurações
 
 ```
-grub-mkconfig -o /boot/grub/grub.cfg
+# grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 Reiniciando o sistema
 
 ```
-exit
+# exit
 ```
 
 ```
-umount -R /mnt
+# umount -R /mnt
 ```
 
 ```
-swapoff /dev/mapper/linux-swap
+# swapoff /dev/mapper/linux-swap
 ```
 
 ```
-reboot
+# reboot
 ```
