@@ -320,9 +320,13 @@ Configurando o /etc/mkinitcpio.conf
 ```
 # vim /etc/mkinitcpio.conf
 ```
-ADICIONE: keymap encrypt lvm2
+```
+**ADICIONE:** keymap encrypt lvm2
+```
 
-HOOKS=“base udev autodetect keymap encrypt lvm2 modconf block filesystems keyboard fsck“
+```
+HOOKS=“base udev autodetect **keymap** **encrypt** **lvm2** modconf block filesystems keyboard fsck“
+```
 
 ```
 # mkinitcpio -p linux-lts
@@ -340,11 +344,15 @@ Configurando o GRUB
 # vim /etc/default/grub
 ```
 
-Agora deixe a variável GRUB_CMDLINE_LINUX=”“ da seguinte forma;
+Agora deixe a variável **GRUB_CMDLINE_LINUX=”“** da seguinte forma:
+
+```
 GRUB_CMDLINE_LINUX="cryptdevice=/dev/sda2:linux root=/dev/mapper/linux-root"
+```
 
+```
 GRUB_ENABLE_CRYPTODISK=y
-
+```
 
 Instalando o GRUB no HD/SSD
 
