@@ -347,7 +347,7 @@ Configurando o GRUB
 Agora deixe a variável **GRUB_CMDLINE_LINUX=”“** da seguinte forma:
 
 ```
-GRUB_CMDLINE_LINUX="cryptdevice=/dev/sda2:linux root=/dev/mapper/linux-root"
+GRUB_CMDLINE_LINUX="cryptdevice=/dev/sda2:linux:allow-discards root=/dev/mapper/linux-root"
 ```
 
 ```
