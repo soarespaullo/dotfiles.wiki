@@ -321,11 +321,11 @@ Configurando o /etc/mkinitcpio.conf
 # vim /etc/mkinitcpio.conf
 ```
 ```
-**ADICIONE:** keymap encrypt lvm2
+ADICIONE: keymap encrypt lvm2
 ```
 
 ```
-HOOKS=“base udev autodetect **keymap** **encrypt** **lvm2** modconf block filesystems keyboard fsck“
+HOOKS=“base udev autodetect keymap encrypt lvm2 modconf block filesystems keyboard fsck“
 ```
 
 ```
