@@ -1,1 +1,1 @@
-## instalação e configuração
+### Este documento é um guia para instalação do [Arch Linux](https://wiki.archlinux.org/title/Arch_Linux_(Portugu%C3%AAs)) usando o sistema live inicializado de uma mídia de instalação feita a partir da imagem de instalação oficial.
