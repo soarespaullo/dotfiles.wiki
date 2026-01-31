@@ -185,19 +185,11 @@ Criando Partição de Backup
 Escolha o espelho de Download mais próximo!
 
 ```
-# pacman -S pacman-contrib
+# pacman -S reflector
 ```
 
 ```
-# cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.bkp
-```
-
-```
-# sed -i 's/^#Server/Server/' /etc/pacman.d/mirrorlist.bkp
-```
-
-```
-# rankmirrors -n 6 /etc/pacman.d/mirrorlist.bkp > /etc/pacman.d/mirrorlist
+# reflector --latest 10 --sort rate --save /etc/pacman.d/mirrorlist
 ```
 
 Instalando e configurando o Arch Linux
