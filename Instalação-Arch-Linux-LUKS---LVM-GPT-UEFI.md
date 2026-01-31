@@ -189,7 +189,7 @@ Escolha o espelho de Download mais próximo!
 ```
 
 ```
-# reflector --latest 10 --sort rate --save /etc/pacman.d/mirrorlist
+# reflector --verbose --latest 10 --sort rate --save /etc/pacman.d/mirrorlist
 ```
 
 Instalando e configurando o Arch Linux
