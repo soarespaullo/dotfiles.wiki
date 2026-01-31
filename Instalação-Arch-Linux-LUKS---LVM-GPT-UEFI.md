@@ -203,7 +203,7 @@ Escolha o espelho de Download mais próximo!
 Instalando e configurando o Arch Linux
 
 ```
-# pacstrap -i /mnt base base-devel linux-lts linux-firmware vim dhcpcd lvm2 bash-completion ntfs-3g networkmanager sudo git wget terminus-font ttf-dejavu ttf-liberation noto-fonts
+# pacstrap -i /mnt base linux-lts linux-firmware vim lvm2 bash-completion ntfs-3g networkmanager sudo git wget terminus-font ttf-dejavu ttf-liberation noto-fonts
 ```
 
 Para ver o uso do dispositivo
@@ -301,13 +301,13 @@ Em seguida, edite /etc/hosts para se parecer com isto:
 Criando um usuário padrão
 
 ```
-# useradd -m -g users -G log,sys,wheel,rfkill,dbus,video,audio,storage,lp,power -s /bin/bash k4k4rot0
+# useradd -m -g users -G log,sys,wheel,rfkill,dbus,video,audio,storage,sudo,lp,power -s /bin/bash soarespaulo
 ```
 
 Criando uma senha para usuário padrão
 
 ```
-# passwd k4k4rot0
+# passwd soarespaullo
 ```
 
 Criando uma senha para usuário root
@@ -336,7 +336,7 @@ HOOKS=“base udev autodetect keymap encrypt lvm2 modconf block filesystems keyb
 Instalando o GRUB no sistema
 
 ```
-# pacman -S grub-efi-x86_64 efibootmgr os-prober intel-ucode
+# pacman -S grub efibootmgr os-prober intel-ucode
 ```
 
 Configurando o GRUB
