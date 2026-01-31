@@ -330,7 +330,7 @@ HOOKS=“base udev autodetect keymap encrypt lvm2 modconf block filesystems keyb
 ```
 
 ```
-# mkinitcpio -p linux-lts
+# mkinitcpio -P
 ```
 
 Instalando o GRUB no sistema
