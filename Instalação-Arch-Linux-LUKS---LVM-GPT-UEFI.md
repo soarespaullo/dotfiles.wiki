@@ -195,7 +195,7 @@ Escolha o espelho de Download mais próximo!
 Instalando e configurando o Arch Linux
 
 ```
-# pacstrap -i /mnt base linux-lts linux-firmware vim lvm2 bash-completion ntfs-3g networkmanager sudo git wget terminus-font ttf-dejavu ttf-liberation noto-fonts
+# pacstrap -i /mnt base linux-lts linux-firmware vim plymouth lvm2 bash-completion ntfs-3g networkmanager sudo git wget terminus-font ttf-dejavu ttf-liberation noto-fonts
 ```
 
 Para ver o uso do dispositivo
@@ -318,7 +318,7 @@ ADICIONE: keymap encrypt lvm2
 ```
 
 ```
-HOOKS=“base udev autodetect keymap encrypt lvm2 modconf block filesystems keyboard fsck“
+HOOKS=“base udev plymouth autodetect keymap encrypt lvm2 modconf block filesystems keyboard fsck“
 ```
 
 ```
@@ -340,7 +340,7 @@ Configurando o GRUB
 Agora deixe a variável **GRUB_CMDLINE_LINUX=”“** da seguinte forma:
 
 ```
-GRUB_CMDLINE_LINUX="cryptdevice=/dev/sda2:linux:allow-discards root=/dev/mapper/linux-root"
+GRUB_CMDLINE_LINUX="cryptdevice=/dev/sda2:linux:allow-discards root=/dev/mapper/linux-root quiet splash"
 ```
 
 ```
