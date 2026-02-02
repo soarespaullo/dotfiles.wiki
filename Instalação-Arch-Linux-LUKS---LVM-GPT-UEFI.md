@@ -293,7 +293,7 @@ Em seguida, edite /etc/hosts para se parecer com isto:
 Criando um usuário padrão
 
 ```
-# useradd -m -g users -G log,sys,wheel,rfkill,dbus,video,audio,storage,sudo,lp,power -s /bin/bash soarespaulo
+# useradd -m -g users -G log,sys,wheel,rfkill,dbus,video,audio,storage,lp,power -s /bin/bash soarespaulo
 ```
 
 Criando uma senha para usuário padrão
