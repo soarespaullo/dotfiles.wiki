@@ -37,6 +37,12 @@ polkit.addRule(function(action, subject) {
 # systemctl restart polkit
 ```
 
+### Descomentar a linha do grupo wheel em /etc/sudoers
+
+```
+# sed -i 's/^# %wheel/%wheel/' /etc/sudoers
+```
+
 ### Adicionar um usuário existente ao grupo wheel:
 ```
 # usermod -aG wheel nome_do_usuario
