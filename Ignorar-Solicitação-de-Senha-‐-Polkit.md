@@ -40,7 +40,7 @@ polkit.addRule(function(action, subject) {
 ### Descomentar a linha do grupo wheel em /etc/sudoers
 
 ```
-# sed -i 's/^# %wheel/%wheel/' /etc/sudoers
+# sed -i 's/^# %wheel ALL=(ALL:ALL) ALL/%wheel ALL=(ALL:ALL) ALL/' /etc/sudoers
 ```
 
 ### Adicionar um usuário existente ao grupo wheel:
