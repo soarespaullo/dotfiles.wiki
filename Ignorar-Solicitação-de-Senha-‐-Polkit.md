@@ -54,3 +54,37 @@ polkit.addRule(function(action, subject) {
 groups nome_do_usuario
 ```
 - Você deve ver `wheel` listado.
+
+
+## O Polkit GUI
+
+### 1. Instalar o polkit‑gnome
+
+No Arch Linux:
+
+```
+sudo pacman -S polkit-gnome
+```
+
+Isso instala o binário:
+
+```
+/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+```
+
+### 2. Configurar no i3
+
+```
+Edite o arquivo ~/.config/i3/config e adicione:
+```
+
+```
+# Polkit Agente Autenticação 
+exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
+```
+
+### 3. Reiniciar sessão
+
+- Saia e entre novamente no i3, ou reinicie o sistema.
+
+- Agora, quando uma ação exigir permissão (ex.: montar pendrive pelo Thunar), o prompt de senha aparecerá corretamente.
