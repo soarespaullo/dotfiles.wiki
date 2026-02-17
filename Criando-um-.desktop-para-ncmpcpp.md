@@ -50,7 +50,7 @@ StartupNotify=false
 
 ### 1. Explorar ícones no tema
 
-- Use o comando find para procurar ícones relacionados no tema que você usa (ex.: Papirus-Dark):
+- Use o comando `find` para procurar ícones relacionados no tema que você usa **(ex.: Papirus-Dark)**
 
 ```
 find /usr/share/icons/Papirus-Dark -name "*audio*"
