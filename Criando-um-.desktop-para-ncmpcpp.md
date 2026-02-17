@@ -1,4 +1,4 @@
-### 1. Como root, abra o arquivo no diretório de aplicações:
+### 1. Como root, crie o arquivo no diretório de aplicações:
 
 ```
 sudo vim /usr/share/applications/ncmpcpp.desktop
