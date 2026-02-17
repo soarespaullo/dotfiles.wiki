@@ -44,3 +44,34 @@ StartupNotify=false
 ### Resultado
 
  - No **rofi -show drun**, o ncmpcpp aparece com ícone, nome e descrição.
+
+
+### Escolher e trocar ícone em `.desktop`
+
+### 1. Explorar ícones no tema
+
+- Use o comando find para procurar ícones relacionados no tema que você usa (ex.: Papirus-Dark):
+
+```
+find /usr/share/icons/Papirus-Dark -name "*audio*"
+```
+### 2. Substituir no arquivo `.desktop`
+
+```
+sudo vim /usr/share/applications/ncmpcpp.desktop
+```
+- Localize a linha:
+
+```
+Icon=audio-x-generic
+```
+- Troque por um caminho absoluto para o ícone desejado, por exemplo:
+
+```
+Icon=/usr/share/icons/Papirus-Dark/16x16/devices/audio-card.svg
+```
+### 3. Atualizar cache
+
+```
+sudo update-desktop-database /usr/share/applications
+```
