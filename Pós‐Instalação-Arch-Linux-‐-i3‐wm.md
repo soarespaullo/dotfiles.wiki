@@ -1,7 +1,7 @@
 ## 1. Instalar pacotes principais
 
 ```
-sudo pacman -S lightdm lightdm-gtk-greeter polybar i3 xorg-server xorg-xev xorg-xinit xterm kitty thunar thunar-volman gvfs ttf-dejavu ttf-liberation noto-fonts ttf-font-awesome mpd mpc rofi papirus-icon-theme dunst feh pacman-contrib pulseaudio ncmpcpp xdg-utils pipewire-pulse evince brightnessctl polkit-gnome usbutils
+sudo pacman -S lightdm lightdm-gtk-greeter polybar i3 xorg-server xorg-xev xorg-xinit xterm kitty thunar thunar-volman gvfs ttf-dejavu ttf-liberation noto-fonts ttf-font-awesome mpd mpc rofi papirus-icon-theme dunst feh pacman-contrib pulseaudio ncmpcpp xdg-utils pipewire-pulse evince brightnessctl polkit-gnome usbutils gajim remmina
 ```
 
 ## 2. Habilitar serviços
