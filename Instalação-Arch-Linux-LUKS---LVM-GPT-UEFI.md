@@ -195,7 +195,7 @@ Escolha o espelho de Download mais próximo!
 Instalando e configurando o Arch Linux
 
 ```
-# pacstrap -K /mnt base linux-lts linux-firmware vim plymouth lvm2 bash-completion ntfs-3g networkmanager sudo git wget terminus-font ttf-dejavu ttf-liberation noto-fonts bluez-obex
+# pacstrap -K /mnt base linux-lts linux-firmware vim plymouth lvm2 bash-completion ntfs-3g networkmanager sudo git wget terminus-font ttf-ubuntu-font-family ttf-dejavu ttf-liberation noto-fonts bluez-obex papirus-icon-theme adwaita-icon-theme
 ```
 
 Para ver o uso do dispositivo
